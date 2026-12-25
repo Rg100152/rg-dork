@@ -12,6 +12,8 @@
 
 <img src="bg%20image.jpg" width="100%" height="220" style="object-fit: cover; border-radius: 12px;" alt="RG DORK Server Rack Banner">
 
+<img src="demo.gif" width="100%" style="border-radius: 12px;" alt="RG DORK Demo Walkthrough">
+
 <br><br>
 
 [![Live Demo](https://img.shields.io/badge/🚀_LAUNCH_LIVE_DEMO-rg100152.github.io-0284c7?style=for-the-badge)](https://rg100152.github.io/rg-dork/)
