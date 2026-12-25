@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RG DORK — Cyber Intelligence</title>
+  <link rel="icon" type="image/png" href="log.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="cyan">
+
+  <!-- Full-bleed crystal-clear background -->
+  <div class="bg-layer"></div>
+
+  <!-- HEADER -->
+  <header class="rg-header">
+    <div class="brand">
+      <img src="log.png" alt="RG Dork Logo" class="logo">
+      <div class="brand-text">
+        <h1>RG DORK</h1>
+        <span>CYBER INTELLIGENCE</span>
+      </div>
+    </div>
+
+    <nav class="nav-links">
+      <button class="nav-btn active" data-page="dashboard" type="button">
+        <span class="arrow">➜</span> Dashboard
+      </button>
+      <button class="nav-btn" data-page="topics" type="button">
+        <span class="arrow">➜</span> Topics
+      </button>
+      <button class="nav-btn" data-page="analytics" type="button">
+        <span class="arrow">➜</span> Analytics
+      </button>
+      <button class="nav-btn" data-page="settings" type="button">
+        <span class="arrow">➜</span> Settings
+      </button>
+    </nav>
+
+    <div class="profile-badge">RG</div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="main-content">
+
+    <!-- DASHBOARD -->
+    <section class="page active" id="page-dashboard">
+      <h2 class="page-title">🔍 Google Dork Scanner</h2>
+      <p class="page-desc">Generate categorized Google Dorks for OSINT and authorized security testing.</p>
+
+      <div class="mode-tabs">
+        <button class="tab-btn active" data-mode="topic" type="button">Topic</button>
+        <button class="tab-btn" data-mode="domain" type="button">Domain</button>
+      </div>
+
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="e.g. admin login, config file" autocomplete="off">
+        <button class="scan-btn" id="scanBtn" type="button">✨ Scan</button>
+      </div>
+
+      <p class="helper-text" id="helperText">
+        Enter a topic or domain above and hit <b>Scan</b> to generate Google Dorks.
+      </p>
+
+      <div id="loader" class="loader-box hidden">
+        <img src="loading.gif" alt="Scanning...">
+        <p>Scanning servers & generating dorks...</p>
+      </div>
+
+      <div id="resultView" class="result-view hidden">
+        <div class="result-header">
+          <button id="backBtn" class="back-btn" type="button">← Back</button>
+          <h3 id="resultTitle">Results</h3>
+        </div>
+        <div id="resultsContainer" class="results-grid"></div>
+      </div>
+    </section>
+
+    <!-- TOPICS -->
+    <section class="page" id="page-topics">
+      <h2 class="page-title">📚 Dork Categories</h2>
+      <p class="page-desc">Click any category card to auto-fill the Dashboard and scan immediately.</p>
+      <div id="topicList" class="topic-list"></div>
+    </section>
+
+    <!-- ANALYTICS -->
+    <section class="page" id="page-analytics">
+      <h2 class="page-title">📊 Analytics</h2>
+      <p class="page-desc">Live counters persisted locally in your browser.</p>
+      <div class="stats-grid">
+        <div class="rg-card stat-card">
+          <span class="stat-label">Total Scans</span>
+          <span class="stat-value" id="statScans">0</span>
+        </div>
+        <div class="rg-card stat-card">
+          <span class="stat-label">Dorks Generated</span>
+          <span class="stat-value" id="statDorks">0</span>
+        </div>
+        <div class="rg-card stat-card">
+          <span class="stat-label">Categories</span>
+          <span class="stat-value" id="statCats">8</span>
+        </div>
+        <div class="rg-card stat-card">
+          <span class="stat-label">Last Topic</span>
+          <span class="stat-value small" id="statLast">—</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="page" id="page-settings">
+      <h2 class="page-title">⚙️ Settings</h2>
+      <p class="page-desc">Customize modes, AI API key, and accent theme.</p>
+
+      <div class="rg-card settings-card">
+        <div class="setting-row">
+          <label for="settingMode">Default Mode</label>
+          <select id="settingMode">
+            <option value="topic">Topic</option>
+            <option value="domain">Domain</option>
+          </select>
+        </div>
+
+        <div class="setting-row">
+          <label for="apiKeyInput">AI API Key (Groq / OpenRouter)</label>
+          <input type="password" id="apiKeyInput" placeholder="sk-..." autocomplete="off">
+        </div>
+
+        <div class="setting-row">
+          <label>Theme Accent Color</label>
+          <div class="theme-swatches">
+            <button class="swatch cyan" data-theme="cyan" type="button" title="Cyan"></button>
+            <button class="swatch mint" data-theme="mint" type="button" title="Mint"></button>
+            <button class="swatch lavender" data-theme="lavender" type="button" title="Lavender"></button>
+            <button class="swatch gold" data-theme="gold" type="button" title="Gold"></button>
+            <button class="swatch pink" data-theme="pink" type="button" title="Pink"></button>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <label>Reset Statistics</label>
+          <button class="danger-btn" id="resetStats" type="button">🗑 Reset</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="rg-footer">
+    ⚠️ For educational and authorized security testing only. All queries open directly in Google.
+  </footer>
+
+  <script src="dorks.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
